@@ -1,0 +1,25 @@
+---
+name: actions.lock
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+# Cancel a stale run when new commits land on the same PR.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # The pre-commit hook only checks coverage (--verify-local); this runs the
+  # full --verify, which also confirms each locked commit still resolves
+  # upstream. Rerun `gh actions-lock` after changing any `uses:`.
+  verify:
+    name: Verify workflow lockfile
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
