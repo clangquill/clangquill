@@ -237,7 +237,7 @@ jobs:
             image: python:3.14-slim-bookworm
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: wheels-${{ matrix.os }}
           path: dist
@@ -266,7 +266,7 @@ jobs:
         python-version: ['3.13', '3.14']
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: wheels-windows-AMD64
           path: dist
