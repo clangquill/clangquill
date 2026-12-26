@@ -20,6 +20,21 @@ repos:
     hooks:
       - id: markdownlint-cli2
         exclude: ^(tests/|\.github/)
+  # Offline check that every `uses:` in .github/workflows has a matching entry
+  # in actions.lock. Upstream ships no .pre-commit-hooks.yaml, so this builds
+  # the CLI with a pre-commit-managed Go toolchain; no gh, token or network is
+  # needed at run time. Neither Dependabot nor `pre-commit autoupdate` bumps
+  # this pin: keep it in step with the verify/v* tag in actions_lock.yml.
+  - repo: local
+    hooks:
+      - id: gh-actions-lock
+        name: verify actions.lock (offline)
+        language: golang
+        entry: gh-actions-lock --verify-local
+        additional_dependencies:
+          - github.com/github/gh-actions-lock/cmd/gh-actions-lock@v0.5.1
+        files: ^\.github/workflows/
+        pass_filenames: false
 # this should go last since it will fix line endings broken by other tools
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

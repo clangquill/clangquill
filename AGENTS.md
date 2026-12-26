@@ -111,6 +111,12 @@ let a stub-path test silently skip because a libclang happened to be linked.
   `(fixture, group_by)` and collectively renders every bundled template;
   `test_every_bundled_template_is_behind_a_golden_tree` fails until a new
   template is covered. Regenerate and read the diff — that diff is the review.
+- **Workflow lockfile.** `.github/workflows/actions.lock` pins every action the
+  workflows use, transitive ones included. After adding a workflow or changing
+  any `uses:`, run `gh actions-lock` (extension: `github/gh-actions-lock`) and
+  commit the lockfile with the workflow edit. The pre-commit hook runs the
+  offline `--verify-local`; the `actions.lock` workflow runs the full `--verify`.
+  Dependabot updates lockfile entries itself when it bumps an action.
 - **Schema changes** mean bumping `kSchemaVersion` in `src/cpp/store/schema.hpp`;
   `Store._check_schema_version()` rejects mismatched databases.
 - Ruff runs with `select = ["ALL"]`, line length 120, target py313. Per-file

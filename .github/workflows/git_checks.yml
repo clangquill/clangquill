@@ -15,7 +15,7 @@ jobs:
       # before a PR enters the merge queue, so skip it on merge_group.
       - name: Block Autosquash Commits
         if: github.event_name == 'pull_request'
-        uses: xt0rted/block-autosquash-commits-action@v2
+        uses: xt0rted/block-autosquash-commits-action@v2.2.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
   merge_conflict_job:

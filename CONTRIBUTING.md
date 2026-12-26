@@ -80,6 +80,14 @@ Ready to contribute? Here's how to set up {}`clangquill` for local development.
    uvx pre-commit run --all-files
    ```
 
+   If you touch `.github/workflows/`, regenerate the actions lockfile, since
+   the `gh-actions-lock` hook fails on any `uses:` it does not cover:
+
+   ```bash
+   gh extension install github/gh-actions-lock
+   gh actions-lock
+   ```
+
 6. Commit your changes and push your branch to GitHub:
 
    ```bash

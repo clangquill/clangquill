@@ -68,13 +68,13 @@ jobs:
         id: app-token
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch'
           && inputs.publish_docs)
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510  # v3.3.0
+        uses: actions/create-github-app-token@v3.3.0
         with:
           # the private key is stored as a repo secret.
           client-id: ${{ secrets.BENCHMARK_APP_CLIENT_ID }}
           private-key: ${{ secrets.BENCHMARK_APP_PRIVATE_KEY }}
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           # The harness only does local git ops and create-pull-request uses its
           # own token, so don't persist the checkout credentials.
@@ -101,9 +101,9 @@ jobs:
         run: |
           bash tools/ci/install-llvm-apt.sh
       - name: Install uv
-        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e  # v10.3.2
+        uses: astral-sh/setup-uv@v10.3.2
       - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.13'
       - name: Install benchmark dependencies (checkout build + sphinx + myst)
@@ -140,7 +140,7 @@ jobs:
         # died halfway through a flaky fetch resumes instead of starting over.
         # Shared with the other workflow that drives the same configs, so a
         # weekly verify-extraction run warms this job and vice versa.
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        uses: actions/cache/restore@v6.1.0
         with:
           path: ~/.cache/vcpkg/archives
           key: vcpkg-archives-${{ runner.os }}-${{ hashFiles('benchmarks/configs/*.toml')
@@ -221,7 +221,7 @@ jobs:
         # install still leaves every package it did finish in the archive, and
         # that partial stack is exactly what the next run needs.
         if: always() && steps.vcpkg-archives.outputs.present == 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        uses: actions/cache/save@v6.1.0
         with:
           path: ~/.cache/vcpkg/archives
           key: vcpkg-archives-${{ runner.os }}-${{ hashFiles('benchmarks/configs/*.toml')
@@ -268,7 +268,7 @@ jobs:
           fi
       - name: Upload results artifact
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: benchmark-results
           path: benchmarks/results/
@@ -309,7 +309,7 @@ jobs:
       - name: Open docs update PR against main
         if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch'
           && inputs.publish_docs)
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8.1.1
+        uses: peter-evans/create-pull-request@v8.1.1
         with:
           # The minted App installation token, so the PR is opened by the
           # benchmark App and is able to trigger downstream CI workflows.
