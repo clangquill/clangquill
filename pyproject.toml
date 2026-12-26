@@ -62,8 +62,8 @@ provider = "scikit_build_core.metadata.setuptools_scm"
 fallback_version = "0.0.0"
 local_scheme = "no-local-version"
 
-# Only consider v<digit> tags: a stray "v.2.2.0" tag sits on the v2.2.0 commit,
-# and the default "*[0-9]*" glob picks it, which then fails to parse.
+# Only consider tags like v2.2.0 or 2.2.0: a stray "v.2.2.0" tag sits on the
+# v2.2.0 commit, and the default "*[0-9]*" glob picks it, which fails to parse.
 [tool.setuptools_scm.scm.git]
 describe_command = [
   "git",
@@ -74,6 +74,8 @@ describe_command = [
   "--abbrev=40",
   "--match",
   "v[0-9]*",
+  "--match",
+  "[0-9]*",
 ]
 
 [project]
