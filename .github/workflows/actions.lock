@@ -9,11 +9,11 @@ workflows:
     '.github/workflows/benchmark.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.3.0'
+        - 'actions/create-github-app-token@v3.5.0'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'astral-sh/setup-uv@v10.3.2'
-        - 'peter-evans/create-pull-request@v8.1.1'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'peter-evans/create-pull-request@v8.1.4'
     '.github/workflows/bot.yml':
         - 'dependabot/fetch-metadata@v3.1.0'
     '.github/workflows/cpp_tests.yml':
@@ -25,7 +25,7 @@ workflows:
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'pypa/cibuildwheel@v4.3.5'
+        - 'pypa/cibuildwheel@v4.4.0'
         - 'pypa/gh-action-pypi-publish@release/v1'
     '.github/workflows/docs.yml':
         - 'actions/checkout@v7.0.1'
@@ -33,7 +33,7 @@ workflows:
         - 'actions/deploy-pages@v5.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-pages-artifact@v5.0.1'
-        - 'astral-sh/setup-uv@v10.3.2'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/git_checks.yml':
         - 'actions/checkout@v7.0.1'
         - 'olivernybroe/action-conflict-finder@v4.1'
@@ -44,35 +44,35 @@ workflows:
     '.github/workflows/pre-commit.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'astral-sh/setup-uv@v10.3.2'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/sanitizers.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
     '.github/workflows/test.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'astral-sh/setup-uv@v10.3.2'
+        - 'astral-sh/setup-uv@v10.4.2'
         - 'codecov/codecov-action@v7.1.1'
     '.github/workflows/test_deploy.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'pypa/cibuildwheel@v4.3.5'
+        - 'pypa/cibuildwheel@v4.4.0'
         - 'pypa/gh-action-pypi-publish@release/v1'
     '.github/workflows/verify_extraction.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'astral-sh/setup-uv@v10.3.2'
+        - 'astral-sh/setup-uv@v10.4.2'
     '.github/workflows/wheels.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-python@v7.1.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'astral-sh/setup-uv@v10.3.2'
-        - 'pypa/cibuildwheel@v4.3.5'
+        - 'astral-sh/setup-uv@v10.4.2'
+        - 'pypa/cibuildwheel@v4.4.0'
 dependencies:
     'actions/cache@v6.1.0':
         ref: 'v6.1.0'
@@ -89,9 +89,9 @@ dependencies:
         commit: 'sha1-45bfe0192ca1faeb007ade9deae92b16b8254a0d'
         owner_id: 44036562
         repo_id: 513659658
-    'actions/create-github-app-token@v3.3.0':
-        ref: 'v3.3.0'
-        commit: 'sha1-64ab729a6294000f5aa4a4bc0b73d1f32bc45510'
+    'actions/create-github-app-token@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
     'actions/deploy-pages@v5.0.1':
@@ -109,9 +109,9 @@ dependencies:
         commit: 'sha1-ed597411d8f924073f98dfc5c65a23a2325f34cd'
         owner_id: 44036562
         repo_id: 205262760
-    'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97':
-        ref: 'v7.0.0'
-        commit: 'sha1-5fda3b95a4ea91299a34e894583c3862153e4b97'
+    'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0':
+        ref: 'v7.1.0'
+        commit: 'sha1-6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
         owner_id: 44036562
         repo_id: 192625525
     'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405':
@@ -141,9 +141,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
-    'astral-sh/setup-uv@v10.3.2':
-        ref: 'v10.3.2'
-        commit: 'sha1-07a047e608db84b3d8c06cd9a7c7dcc9c355c18e'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
         owner_id: 115962839
         repo_id: 846733598
     'codecov/codecov-action@v7.1.1':
@@ -168,18 +168,18 @@ dependencies:
         commit: 'sha1-1a949ebd954a9eaee58802229ea5f9c69fb93a50'
         owner_id: 5870441
         repo_id: 223188921
-    'peter-evans/create-pull-request@v8.1.1':
-        ref: 'v8.1.1'
-        commit: 'sha1-5f6978faf089d4d20b00c7766989d076bb2fc7f1'
+    'peter-evans/create-pull-request@v8.1.4':
+        ref: 'v8.1.4'
+        commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
-    'pypa/cibuildwheel@v4.3.5':
-        ref: 'v4.3.5'
-        commit: 'sha1-f9b966cfadf4109556cadc5bb39ddb72d0ce664e'
+    'pypa/cibuildwheel@v4.4.0':
+        ref: 'v4.4.0'
+        commit: 'sha1-c00fd09edf27d24e38c7ca523f71e198115bee93'
         owner_id: 647025
         repo_id: 85508223
         uses:
-            - 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97'
+            - 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0'
     'pypa/gh-action-pypi-publish@release/v1':
         ref: 'release/v1'
         commit: 'sha1-7245906fb61fa33a13554f9d5fb856fe61758086'
