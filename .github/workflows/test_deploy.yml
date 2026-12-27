@@ -1,9 +1,10 @@
 ---
-# Build the package on every PR; publish to Test PyPI only on pushes to main or
-# version tags (so PRs verify the build without needing a publish token).
+# Build the package on every PR and push to main; publish to Test PyPI only on
+# version tags. Every upload counts towards Test PyPI's 10 GB project limit, and
+# publishing a dev build per push to main exhausted it.
 #
 # Linux wheels are built per-architecture on native runners (x86_64 + aarch64);
-# a single publish job (push events only) gathers every artifact.
+# a single publish job (version tags only) gathers every artifact.
 name: test-deploy
 on:
   pull_request:
@@ -190,8 +191,9 @@ jobs:
           path: ./dist/*.tar.gz
   deploy:
     name: Publish to Test PyPI
-        # Build jobs run on PRs too (to verify every arch); only pushes publish.
-    if: github.event_name == 'push'
+        # Build jobs run on PRs and main too (to verify every arch); only
+        # version tags publish.
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: [build_wheels, build_wheels_windows, build_sdist]
     runs-on: ubuntu-24.04
     permissions:
