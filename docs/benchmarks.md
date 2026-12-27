@@ -2,9 +2,9 @@
 
 # Benchmarks
 
-- Generated: `2026-09-22T12:10:57.521156+00:00`
-- Machine: Linux-6.17.0-1022-azure-x86_64-with-glibc2.39 · 4 CPU · 16.8 GB RAM
-- clangquill: `clangquill 2.1.3` · libclang `Ubuntu clang version 23.1.2 (++20260919103626+4b1925210476-1~exp1~20260919223755.77)`
+- Generated: `2026-12-27T15:20:08.012567+00:00`
+- Machine: Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 · 4 CPU · 16.8 GB RAM
+- clangquill: `clangquill 2.2.1` · libclang `Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)`
 - doxygen: `1.9.8` · sphinx: `sphinx-build 9.1.0`
 - repeat=3 warmup=1 (median wall-clock seconds)
 
@@ -14,34 +14,34 @@ _ref: 20240722.0 · commit: `4447c7562e3b`_
 
 | stage | cold | noop | incremental | incremental-leaf |
 | --- | --- | --- | --- | --- |
-| clangquill-myst | 1.736 | 0.181 | 1.940 | 1.207 |
-| clangquill-sphinx | 14.803 | 1.241 | 14.607 | 15.310 |
-| doxygen-xml | 0.308 | 0.317 | 0.317 | 0.317 |
-| doxygen-html | 0.485 | 0.471 | 0.427 | 0.424 |
+| clangquill-myst | 1.376 | 0.169 | 1.867 | 1.027 |
+| clangquill-sphinx | 19.815 | 1.907 | 19.437 | 19.558 |
+| doxygen-xml | 0.369 | 0.388 | 0.485 | 0.467 |
+| doxygen-html | 0.379 | 0.398 | 0.463 | 0.456 |
 
-- **cold** — parse: clangquill-myst 1.736s vs doxygen-xml 0.308s (0.18× ); full HTML: clangquill 16.539s vs doxygen-html 0.485s (0.03× )
-- **noop** — parse: clangquill-myst 0.181s vs doxygen-xml 0.317s (1.74× ); full HTML: clangquill 1.423s vs doxygen-html 0.471s (0.33× )
-- **incremental** — parse: clangquill-myst 1.940s vs doxygen-xml 0.317s (0.16× ); full HTML: clangquill 16.547s vs doxygen-html 0.427s (0.03× )
-- **incremental-leaf** — parse: clangquill-myst 1.207s vs doxygen-xml 0.317s (0.26× ); full HTML: clangquill 16.517s vs doxygen-html 0.424s (0.03× )
-- **clangquill cache** — cold→noop 9.6× faster, cold→incremental 0.9× faster, cold→incremental-leaf 1.4× faster
+- **cold** — parse: clangquill-myst 1.376s vs doxygen-xml 0.369s (0.27× ); full HTML: clangquill 21.191s vs doxygen-html 0.379s (0.02× )
+- **noop** — parse: clangquill-myst 0.169s vs doxygen-xml 0.388s (2.29× ); full HTML: clangquill 2.076s vs doxygen-html 0.398s (0.19× )
+- **incremental** — parse: clangquill-myst 1.867s vs doxygen-xml 0.485s (0.26× ); full HTML: clangquill 21.305s vs doxygen-html 0.463s (0.02× )
+- **incremental-leaf** — parse: clangquill-myst 1.027s vs doxygen-xml 0.467s (0.46× ); full HTML: clangquill 20.585s vs doxygen-html 0.456s (0.02× )
+- **clangquill cache** — cold→noop 8.1× faster, cold→incremental 0.7× faster, cold→incremental-leaf 1.3× faster
 - **work (cold)** — clangquill-myst: 1904 symbols from 451 files → 76 pages, output 78 files · 457.8 KB; doxygen-xml: output 282 files · 7.8 MB; doxygen-html: output 630 files · 10.2 MB
 
 ## clangquill
 
-_ref: (local working tree) · commit: `e5a8e15c185c`_
+_ref: (local working tree) · commit: `5927df4b6c90`_
 
 | stage | cold | noop | incremental | incremental-leaf |
 | --- | --- | --- | --- | --- |
-| clangquill-myst | 1.048 | 0.371 | 0.902 | 0.554 |
-| clangquill-sphinx | 1.995 | 0.571 | 2.065 | 2.068 |
-| doxygen-xml | 0.072 | 0.073 | 0.073 | 0.073 |
-| doxygen-html | 0.123 | 0.169 | 0.435 | 0.136 |
+| clangquill-myst | 0.831 | 0.164 | 0.763 | 0.505 |
+| clangquill-sphinx | 2.440 | 0.678 | 2.515 | 2.496 |
+| doxygen-xml | 0.087 | 0.093 | 0.122 | 0.115 |
+| doxygen-html | 0.138 | 0.155 | 0.177 | 0.166 |
 
-- **cold** — parse: clangquill-myst 1.048s vs doxygen-xml 0.072s (0.07× ); full HTML: clangquill 3.043s vs doxygen-html 0.123s (0.04× )
-- **noop** — parse: clangquill-myst 0.371s vs doxygen-xml 0.073s (0.20× ); full HTML: clangquill 0.942s vs doxygen-html 0.169s (0.18× )
-- **incremental** — parse: clangquill-myst 0.902s vs doxygen-xml 0.073s (0.08× ); full HTML: clangquill 2.968s vs doxygen-html 0.435s (0.15× )
-- **incremental-leaf** — parse: clangquill-myst 0.554s vs doxygen-xml 0.073s (0.13× ); full HTML: clangquill 2.623s vs doxygen-html 0.136s (0.05× )
-- **clangquill cache** — cold→noop 2.8× faster, cold→incremental 1.2× faster, cold→incremental-leaf 1.9× faster
+- **cold** — parse: clangquill-myst 0.831s vs doxygen-xml 0.087s (0.10× ); full HTML: clangquill 3.271s vs doxygen-html 0.138s (0.04× )
+- **noop** — parse: clangquill-myst 0.164s vs doxygen-xml 0.093s (0.57× ); full HTML: clangquill 0.842s vs doxygen-html 0.155s (0.18× )
+- **incremental** — parse: clangquill-myst 0.763s vs doxygen-xml 0.122s (0.16× ); full HTML: clangquill 3.278s vs doxygen-html 0.177s (0.05× )
+- **incremental-leaf** — parse: clangquill-myst 0.505s vs doxygen-xml 0.115s (0.23× ); full HTML: clangquill 3.001s vs doxygen-html 0.166s (0.06× )
+- **clangquill cache** — cold→noop 5.1× faster, cold→incremental 1.1× faster, cold→incremental-leaf 1.6× faster
 - **work (cold)** — clangquill-myst: 339 symbols from 319 files → 3 pages, output 5 files · 96.8 KB; doxygen-xml: output 83 files · 1002.6 KB; doxygen-html: output 193 files · 1.8 MB
 
 ## dune-gdt
@@ -50,16 +50,16 @@ _ref: 9cbfebcb9cdd5ab0e1ed09c07568de2bc6bad8e0 · commit: `9cbfebcb9cdd`_
 
 | stage | cold | noop | incremental | incremental-leaf |
 | --- | --- | --- | --- | --- |
-| clangquill-myst | 3.784 | 0.239 | 4.260 | 3.684 |
-| clangquill-sphinx | 1.453 | 0.548 | 1.446 | 0.616 |
-| doxygen-xml | 0.083 | 0.084 | 0.085 | 0.085 |
-| doxygen-html | 0.125 | 0.110 | 0.139 | 0.225 |
+| clangquill-myst | 4.251 | 0.196 | 4.203 | 4.126 |
+| clangquill-sphinx | 1.779 | 0.670 | 1.784 | 0.768 |
+| doxygen-xml | 0.102 | 0.105 | 0.119 | 0.124 |
+| doxygen-html | 0.129 | 0.132 | 0.147 | 0.150 |
 
-- **cold** — parse: clangquill-myst 3.784s vs doxygen-xml 0.083s (0.02× ); full HTML: clangquill 5.237s vs doxygen-html 0.125s (0.02× )
-- **noop** — parse: clangquill-myst 0.239s vs doxygen-xml 0.084s (0.35× ); full HTML: clangquill 0.786s vs doxygen-html 0.110s (0.14× )
-- **incremental** — parse: clangquill-myst 4.260s vs doxygen-xml 0.085s (0.02× ); full HTML: clangquill 5.706s vs doxygen-html 0.139s (0.02× )
-- **incremental-leaf** — parse: clangquill-myst 3.684s vs doxygen-xml 0.085s (0.02× ); full HTML: clangquill 4.299s vs doxygen-html 0.225s (0.05× )
-- **clangquill cache** — cold→noop 15.8× faster, cold→incremental 0.9× faster, cold→incremental-leaf 1.0× faster
+- **cold** — parse: clangquill-myst 4.251s vs doxygen-xml 0.102s (0.02× ); full HTML: clangquill 6.029s vs doxygen-html 0.129s (0.02× )
+- **noop** — parse: clangquill-myst 0.196s vs doxygen-xml 0.105s (0.53× ); full HTML: clangquill 0.866s vs doxygen-html 0.132s (0.15× )
+- **incremental** — parse: clangquill-myst 4.203s vs doxygen-xml 0.119s (0.03× ); full HTML: clangquill 5.987s vs doxygen-html 0.147s (0.02× )
+- **incremental-leaf** — parse: clangquill-myst 4.126s vs doxygen-xml 0.124s (0.03× ); full HTML: clangquill 4.894s vs doxygen-html 0.150s (0.03× )
+- **clangquill cache** — cold→noop 21.6× faster, cold→incremental 1.0× faster, cold→incremental-leaf 1.0× faster
 - **work (cold)** — clangquill-myst: 95 symbols from 2890 files → 9 pages, output 11 files · 33.3 KB; doxygen-xml: output 54 files · 608.0 KB; doxygen-html: output 126 files · 1.2 MB
 
 ## eigen
@@ -68,14 +68,14 @@ _ref: 3.4.0 · commit: `3147391d946b`_
 
 | stage | cold | noop | incremental | incremental-leaf |
 | --- | --- | --- | --- | --- |
-| clangquill-myst | 3.486 | 0.188 | 1.792 | 1.881 |
-| clangquill-sphinx | 381.694 | 11.243 | 23.641 | 19.577 |
-| doxygen-xml | 2.463 | 2.783 | 2.589 | 2.745 |
-| doxygen-html | 2.594 | 2.749 | 2.804 | 2.876 |
+| clangquill-myst | 3.431 | 0.201 | 1.714 | 1.738 |
+| clangquill-sphinx | 450.270 | 12.731 | 26.720 | 22.354 |
+| doxygen-xml | 3.246 | 3.337 | 3.790 | 3.806 |
+| doxygen-html | 3.156 | 3.247 | 3.503 | 3.494 |
 
-- **cold** — parse: clangquill-myst 3.486s vs doxygen-xml 2.463s (0.71× ); full HTML: clangquill 385.180s vs doxygen-html 2.594s (0.01× )
-- **noop** — parse: clangquill-myst 0.188s vs doxygen-xml 2.783s (14.78× ); full HTML: clangquill 11.431s vs doxygen-html 2.749s (0.24× )
-- **incremental** — parse: clangquill-myst 1.792s vs doxygen-xml 2.589s (1.45× ); full HTML: clangquill 25.432s vs doxygen-html 2.804s (0.11× )
-- **incremental-leaf** — parse: clangquill-myst 1.881s vs doxygen-xml 2.745s (1.46× ); full HTML: clangquill 21.459s vs doxygen-html 2.876s (0.13× )
-- **clangquill cache** — cold→noop 18.5× faster, cold→incremental 1.9× faster, cold→incremental-leaf 1.9× faster
-- **work (cold)** — clangquill-myst: 8807 symbols from 524 files → 1704 pages, output 1706 files · 2.8 MB; doxygen-xml: output 1697 files · 31.1 MB; doxygen-html: output 3662 files · 57.1 MB
+- **cold** — parse: clangquill-myst 3.431s vs doxygen-xml 3.246s (0.95× ); full HTML: clangquill 453.701s vs doxygen-html 3.156s (0.01× )
+- **noop** — parse: clangquill-myst 0.201s vs doxygen-xml 3.337s (16.57× ); full HTML: clangquill 12.932s vs doxygen-html 3.247s (0.25× )
+- **incremental** — parse: clangquill-myst 1.714s vs doxygen-xml 3.790s (2.21× ); full HTML: clangquill 28.434s vs doxygen-html 3.503s (0.12× )
+- **incremental-leaf** — parse: clangquill-myst 1.738s vs doxygen-xml 3.806s (2.19× ); full HTML: clangquill 24.092s vs doxygen-html 3.494s (0.15× )
+- **clangquill cache** — cold→noop 17.0× faster, cold→incremental 2.0× faster, cold→incremental-leaf 2.0× faster
+- **work (cold)** — clangquill-myst: 8807 symbols from 524 files → 1704 pages, output 1706 files · 2.8 MB; doxygen-xml: output 1697 files · 31.7 MB; doxygen-html: output 3662 files · 57.1 MB
