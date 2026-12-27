@@ -29,11 +29,15 @@ if (-not $ver) {
 $tarball = "clang+llvm-$ver-x86_64-pc-windows-msvc.tar.xz"
 $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$ver/$tarball"
 
+# Without --retry-delay curl backs off exponentially (1, 2, 4, ... s), so eight
+# retries ride out about four minutes of 5xx/429 responses from GitHub.
+$curlRetry = @("--retry", "8")
+
 New-Item -ItemType Directory -Force -Path $Prefix | Out-Null
 $archivePath = Join-Path $env:TEMP $tarball
 
 Write-Host "fetch-libclang: downloading $url"
-curl.exe -fsSL --retry 3 --retry-delay 2 $url -o $archivePath
+curl.exe -fsSL @curlRetry $url -o $archivePath
 if ($LASTEXITCODE -ne 0) {
     Write-Error "fetch-libclang: download failed"
     exit 1
@@ -116,7 +120,7 @@ if (-not (Test-Path (Join-Path $Prefix "lib\libclang.lib"))) {
 # WITH LLVM-exception) from the matching source tag, same as the Linux script.
 $licenseUrl = "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-$ver/clang/LICENSE.TXT"
 Write-Host "fetch-libclang: downloading $licenseUrl"
-curl.exe -fsSL --retry 3 --retry-delay 2 $licenseUrl -o (Join-Path $Prefix "LICENSE.TXT")
+curl.exe -fsSL @curlRetry $licenseUrl -o (Join-Path $Prefix "LICENSE.TXT")
 if ($LASTEXITCODE -ne 0 -or (Get-Item (Join-Path $Prefix "LICENSE.TXT")).Length -eq 0) {
     Write-Error "fetch-libclang: LICENSE.TXT download failed"
     exit 1
