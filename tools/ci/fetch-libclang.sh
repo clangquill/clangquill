@@ -37,6 +37,10 @@ esac
 tarball="LLVM-${ver}-Linux-${arch}.tar.xz"
 url="https://github.com/llvm/llvm-project/releases/download/llvmorg-${ver}/${tarball}"
 
+# Without --retry-delay curl backs off exponentially (1, 2, 4, ... s), so eight
+# retries ride out about four minutes of 5xx/429 responses from GitHub.
+curl_retry=(--retry 8)
+
 mkdir -p "$prefix"
 echo "fetch-libclang: downloading ${url}" >&2
 # Extract only the shared library and the C API headers; the rest of the
@@ -51,7 +55,7 @@ members=('*/lib/libclang.so*' '*/include/clang-c/*')
 if [ "${FETCH_RESOURCE_HEADERS:-0}" = "1" ]; then
   members+=('*/lib/clang/*/include/*')
 fi
-curl -fsSL --retry 3 --retry-delay 2 "$url" \
+curl -fsSL "${curl_retry[@]}" "$url" \
   | tar -xJ -C "$prefix" --strip-components=1 --wildcards --no-anchored \
         "${members[@]}"
 
@@ -76,7 +80,7 @@ test -e "${prefix}/lib/libclang.so" \
 # so the shipped text always matches the bundled library.
 license_url="https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-${ver}/clang/LICENSE.TXT"
 echo "fetch-libclang: downloading ${license_url}" >&2
-curl -fsSL --retry 3 --retry-delay 2 "$license_url" -o "${prefix}/LICENSE.TXT"
+curl -fsSL "${curl_retry[@]}" "$license_url" -o "${prefix}/LICENSE.TXT"
 test -s "${prefix}/LICENSE.TXT" \
   || { echo "fetch-libclang: LICENSE.TXT download failed" >&2; exit 1; }
 
