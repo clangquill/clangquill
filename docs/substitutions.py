@@ -2,14 +2,6 @@
 
 # substitutions for the most important classes and methods
 common = """
-.. |NumPy| replace:: :mod:`NumPy <numpy>`
-
-.. |SciPy| replace:: :mod:`SciPy <scipy>`
-.. |SciPy spmatrix| replace:: :class:`SciPy spmatrix <scipy.sparse.spmatrix>`
-.. |SciPy spmatrices| replace:: :class:`SciPy spmatrices <scipy.sparse.spmatrix>`
-.. |Scipy spmatrix| replace:: :class:`SciPy spmatrix <scipy.sparse.spmatrix>`
-.. |Scipy spmatrices| replace:: :class:`SciPy spmatrices <scipy.sparse.spmatrix>`
-
 .. |OrderedDict| replace:: :class:`~collections.OrderedDict`
 """
 
